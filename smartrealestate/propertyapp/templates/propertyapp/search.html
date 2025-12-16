@@ -1,0 +1,47 @@
+{% extends 'propertyapp/base.html' %}
+{% block title %}Search Properties - Smart Real Estate{% endblock %}
+{% block content %}
+<h2 class="mb-3">Search Properties</h2>
+
+<form method="get" class="search-form mb-4">
+    <div class="row g-2">
+        <div class="col-md-4">
+            <input type="text" name="q" value="{{ query }}" class="form-control"
+                   placeholder="Search by title or location">
+        </div>
+        <div class="col-md-3">
+            <select name="type" class="form-select">
+                <option value="">Any Type</option>
+                <option value="rent">Rent</option>
+                <option value="sale">Sale</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <input type="number" name="max_price" class="form-control" placeholder="Max Price">
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Search</button>
+        </div>
+    </div>
+</form>
+
+<div class="row">
+    {% for property in properties %}
+    <div class="col-md-4 mb-4">
+        <div class="card property-card">
+            <div class="card-body">
+                <h5 class="card-title">{{ property.title }}</h5>
+                <p class="card-text">{{ property.location }}</p>
+                <p class="fw-bold text-primary">₹{{ property.price }}</p>
+                <span class="badge bg-secondary text-uppercase">{{ property.property_type }}</span>
+                <a href="{% url 'propertyapp:property_detail' property.pk %}" class="btn btn-outline-primary btn-sm mt-2">
+                    View Details
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No properties found.</p>
+    {% endfor %}
+</div>
+{% endblock %}

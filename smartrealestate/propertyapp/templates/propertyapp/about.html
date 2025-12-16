@@ -1,0 +1,89 @@
+{% extends 'propertyapp/base.html' %}
+{% load static %}
+{% block title %}About Us - Smart Real Estate{% endblock %}
+
+{% block content %}
+<section id="about" class="py-5">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6">
+        <img src="{% static 'images/about.jpg' %}" class="img-fluid rounded-4" alt="About">
+      </div>
+      <div class="col-lg-6">
+        <h1 class="fw-bold mb-3">About Us</h1>
+        <p class="text-muted mb-3">
+          We connect buyers, sellers, and renters with verified properties across the city.
+        </p>
+        <ul class="text-muted">
+          <li>No commission on direct owner deals.</li>
+          <li>Modern, easy-to-use platform for property search.</li>
+          <li>Secure user accounts and enquiry tracking.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works section -->
+<section class="py-5 bg-white">
+  <div class="container">
+
+    <div class="mb-5">
+      <h2 class="fw-bold mb-1">How it works?</h2>
+      <h3 class="h2 fw-semibold text-muted">Find a <span class="text-dark">perfect home</span></h3>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+
+      <div class="col">
+        <div class="h-100 d-flex flex-column">
+          <div class="mb-3">
+            <img src="{% static 'images/house1.jpg' %}" alt="" width="48" height="48">
+          </div>
+          <h5 class="fw-bold mb-2">Find real estate</h5>
+          <p class="text-muted small mb-0">
+            Browse verified listings by location, budget, and property type to find the right match.
+          </p>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="h-100 d-flex flex-column">
+          <div class="mb-3">
+            <img src="{% static 'images/house2.jpg' %}" alt="" width="48" height="48">
+          </div>
+          <h5 class="fw-bold mb-2">Meet realtor</h5>
+          <p class="text-muted small mb-0">
+            Connect with owners or agents instantly through secure enquiry and chat.
+          </p>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="h-100 d-flex flex-column">
+          <div class="mb-3">
+            <img src="{% static 'images/house3.jpg' %}" alt="" width="48" height="48">
+          </div>
+          <h5 class="fw-bold mb-2">Documents</h5>
+          <p class="text-muted small mb-0">
+            Share and verify rental or sale documents digitally to speed up approvals.
+          </p>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="h-100 d-flex flex-column">
+          <div class="mb-3">
+            <img src="{% static 'images/house4.jpg' %}" alt="" width="48" height="48">
+          </div>
+          <h5 class="fw-bold mb-2">Take the keys</h5>
+          <p class="text-muted small mb-0">
+            Finalize the deal, sign agreements, and move into your new home with confidence.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'propertyapp/base.html' %}
+{% load static %}
+{% block title %}All Properties - Smart Real Estate{% endblock %}
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <h2 class="fw-bold mb-4">All Properties</h2>
+        <div class="row">
+            {% for property in properties %}
+            <div class="col-md-4 mb-4">
+                <div class="card border-0 shadow-sm h-100">
+                    {% if property.image1 %}
+                        <img src="{{ property.image1.url }}" class="card-img-top" alt="{{ property.title }}">
+                    {% else %}
+                        <img src="{% static 'images/placeholder_property.jpg' %}" class="card-img-top" alt="{{ property.title }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <span class="badge bg-light text-dark mb-2">{{ property.property_type|title }}</span>
+                        <h5 class="card-title fw-bold">{{ property.title }}</h5>
+                        <p class="text-muted small mb-2">{{ property.location }}</p>
+                        <p class="fw-bold text-primary mb-3">₹{{ property.price }}</p>
+                        <a href="{% url 'propertyapp:property_detail' property.pk %}" class="btn btn-outline-primary btn-sm">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>No properties available.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

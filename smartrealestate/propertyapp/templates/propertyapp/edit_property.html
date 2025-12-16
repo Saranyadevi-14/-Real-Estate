@@ -1,0 +1,83 @@
+{% extends 'propertyapp/base.html' %}
+{% block title %}Edit {{ property.title }} - Smart Real Estate{% endblock %}
+{% block content %}
+<div class="container py-3">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-10 col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-header">
+          <h2 class="h4 mb-0">Edit Property</h2>
+        </div>
+        <div class="card-body">
+          <form method="POST" novalidate>
+            {% csrf_token %}
+
+            <!-- Title -->
+            <div class="mb-3">
+              <label class="form-label">Title</label>
+              <input type="text" name="title" class="form-control"
+                     value="{{ property.title }}" required>
+            </div>
+
+            <!-- Description -->
+            <div class="mb-3">
+              <label class="form-label">Description</label>
+              <textarea name="description" class="form-control" rows="4" required>
+{{ property.description }}</textarea>
+            </div>
+
+            <!-- Location -->
+            <div class="mb-3">
+              <label class="form-label">Location</label>
+              <input type="text" name="location" class="form-control"
+                     value="{{ property.location }}" required>
+            </div>
+
+            <!-- Price + Type -->
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label class="form-label">Price (₹)</label>
+                <input type="number" name="price" class="form-control"
+                       value="{{ property.price }}" step="0.01" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label">Property Type</label>
+                <select name="property_type" class="form-select" required>
+                  <option value="rent" {% if property.property_type == 'rent' %}selected{% endif %}>Rent</option>
+                  <option value="sale" {% if property.property_type == 'sale' %}selected{% endif %}>Sale</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Beds / Baths / Area -->
+            <div class="row g-3 mt-1">
+              <div class="col-12 col-sm-4">
+                <label class="form-label">Bedrooms</label>
+                <input type="number" name="bedrooms" class="form-control"
+                       value="{{ property.bedrooms }}" min="0" required>
+              </div>
+              <div class="col-12 col-sm-4">
+                <label class="form-label">Bathrooms</label>
+                <input type="number" name="bathrooms" class="form-control"
+                       value="{{ property.bathrooms }}" min="0" required>
+              </div>
+              <div class="col-12 col-sm-4">
+                <label class="form-label">Area (sqft)</label>
+                <input type="number" name="area_sqft" class="form-control"
+                       value="{{ property.area_sqft }}" min="0" required>
+              </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
+              <button type="submit" class="btn btn-primary">Update Property</button>
+              <a href="{% url 'propertyapp:my_properties' %}"
+                 class="btn btn-secondary">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

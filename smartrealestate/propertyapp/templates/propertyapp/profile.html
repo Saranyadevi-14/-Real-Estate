@@ -1,0 +1,14 @@
+{% extends 'propertyapp/base.html' %}
+{% block title %}Profile - Smart Real Estate{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width: 600px;">
+    <h2 class="mb-4">My Profile</h2>
+    <div class="card">
+        <div class="card-body">
+            <p><strong>Username:</strong> {{ request.user.username }}</p>
+            <p><strong>Email:</strong> {{ request.user.email }}</p>
+            <a href="{% url 'propertyapp:my_properties' %}" class="btn btn-primary btn-sm">My Properties</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

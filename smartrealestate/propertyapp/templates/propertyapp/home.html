@@ -1,0 +1,141 @@
+{% extends 'propertyapp/base.html' %}
+{% load static %}
+<style>
+    .hero-slide {
+    height: 520px;
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0,0,0,0.6), transparent);
+}
+
+</style>
+{% block title %}Home - Smart Real Estate{% endblock %}
+
+{% block content %}
+
+<!-- HERO SLIDER -->
+<section id="hero" class="position-relative">
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+               <div class="hero-slide"style="background-image: url('{% static "images/hero1.webp" %}');"></div>
+            </div>
+            <div class="carousel-item">
+                <div class="hero-slide"style="background-image: url('{% static "images/hero2.webp" %}');"></div>
+            </div>
+            <div class="carousel-item">
+                <div class="hero-slide"style="background-image: url('{% static "images/hero3.webp" %}');"></div>
+
+            </div>
+        </div>
+    </div>
+    <div class="hero-overlay d-flex align-items-center">
+        <div class="container">
+            <div class="col-lg-6">
+                <p class="text-white fw-semibold mb-2" style="font-size: 45px; font-weight: bold;">Buy or rent properties</p>
+                <h1 class="text-white display-4 fw-bold">with no commission</h1>
+                <p class="text-white-50 mt-3 mb-4">
+                    Find your dream home from verified listings across the city.
+                </p>
+                <div class="bg-white p-3 rounded-3 shadow-lg d-flex flex-column flex-lg-row gap-2">
+                    <a href="{% url 'propertyapp:search_properties' %}" class="btn btn-warning flex-fill fw-semibold">
+                        Search property
+                    </a>
+                    <a href="{% url 'propertyapp:add_property' %}" class="btn btn-outline-secondary flex-fill">
+                        Add your property
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about" class="py-5">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+                <img src="{% static 'images/hero4.webp' %}" class="img-fluid rounded-4" alt="About">
+            </div>
+            <div class="col-lg-6">
+                <h2 class="fw-bold mb-3">Modern spaces and premium design</h2>
+                <p class="text-muted">
+                    Discover carefully selected properties designed for comfortable living and smart investment.
+                </p>
+                <ul class="text-muted">
+                    <li>Curated list of verified properties.</li>
+                    <li>Easy search with filters for buy or rent.</li>
+                    <li>Direct contact with owners and agents.</li>
+                </ul>
+                <a href="#properties" class="btn btn-warning fw-semibold">Search Property</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED PROPERTIES -->
+<section id="properties" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="fw-bold mb-4">Our choice of popular real estate</h2>
+        <div class="row">
+            {% for property in featured %}
+            <div class="col-md-4 mb-4">
+                <div class="card border-0 shadow-sm h-100">
+                    {% if property.image1 %}
+                        <img src="{{ property.image1.url }}" class="card-img-top" alt="{{ property.title }}">
+                    {% else %}
+                        <img src="{% static 'img/placeholder_property.jpg' %}" class="card-img-top" alt="{{ property.title }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <span class="badge bg-light text-dark mb-2">
+                            {{ property.property_type|title }}
+                        </span>
+                        <h5 class="card-title fw-bold">{{ property.title }}</h5>
+                        <p class="text-muted small mb-2">{{ property.location }}</p>
+                        <p class="fw-bold text-primary mb-3">₹{{ property.price }}</p>
+                        <a href="{% url 'propertyapp:property_detail' property.pk %}" class="btn btn-outline-primary btn-sm">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>No properties available yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- TEAM / TESTIMONIALS -->
+<section id="blog" class="py-5">
+    <div class="container">
+        <h2 class="fw-bold mb-4">What our clients say</h2>
+        <div class="row gy-4">
+            <div class="col-md-6">
+                <div class="d-flex align-items-center">
+                    <img src="{% static 'images/client1.jpg' %}" class="rounded-circle me-3" style="width:60px;height:60px;" alt="">
+                    <div>
+                        <h6 class="mb-1 fw-bold">Aida Rutta <span class="text-muted small">Home Inspector</span></h6>
+                        <p class="mb-0 text-muted small">“Great experience and responsive team.”</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="d-flex align-items-center">
+                    <img src="{% static 'images/client2.jpg' %}" class="rounded-circle me-3" style="width:60px;height:60px;" alt="">
+                    <div>
+                        <h6 class="mb-1 fw-bold">Ron Bradley <span class="text-muted small">Agent</span></h6>
+                        <p class="mb-0 text-muted small">“Found my apartment in just a few days.”</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

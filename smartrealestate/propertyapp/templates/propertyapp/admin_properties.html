@@ -1,0 +1,47 @@
+{% extends 'propertyapp/base.html' %}
+{% block title %}Admin - Manage Properties{% endblock %}
+{% block content %}
+<h2 class="mb-3">All Properties (Admin)</h2>
+
+{% if properties %}
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Owner</th>
+            <th>Location</th>
+            <th>Price</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for property in properties %}
+        <tr>
+            <td>{{ property.title }}</td>
+            <td>{{ property.owner.username }}</td>
+            <td>{{ property.location }}</td>
+            <td>₹{{ property.price }}</td>
+            <td>{{ property.property_type|title }}</td>
+            <td>
+                {% if property.is_approved %}
+                    <span class="badge bg-success">Approved</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">Pending</span>
+                {% endif %}
+            </td>
+            <td>
+                <!-- admin_properties.html -->
+                <a href="{% url 'propertyapp:approve_property' property.pk %}" class="btn btn-sm btn-success">Approve</a>
+                <a href="{% url 'propertyapp:reject_property' property.pk %}" class="btn btn-sm btn-danger">Reject</a>
+
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No properties available.</p>
+{% endif %}
+{% endblock %}
